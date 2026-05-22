@@ -61,7 +61,7 @@ async function getToken(): Promise<string> {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: 'frontend-react-engineer@agent.local',
-        password: '[credential removed]',
+        password: process.env.API_PASSWORD || '',
       }),
     });
     const data = await res.json();
